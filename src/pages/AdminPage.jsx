@@ -24,6 +24,15 @@ const STATUS = {
   dead:    { label: 'Dead',        bg: '#f6e9e5',               fg: '#98a3a1' },
 };
 
+// Reels pilot: hidden until Yeti tells Holly. A device that opens
+// /admin?tab=reels once keeps the tab; everyone else never sees it.
+function reelsShown() {
+  try {
+    if (new URLSearchParams(window.location.search).get('tab') === 'reels') localStorage.setItem('hg-reels', '1');
+    return localStorage.getItem('hg-reels') === '1';
+  } catch { return false; }
+}
+
 function getSession() { try { return localStorage.getItem(SESSION_KEY) || ''; } catch { return ''; } }
 function setSession(t) { try { t ? localStorage.setItem(SESSION_KEY, t) : localStorage.removeItem(SESSION_KEY); } catch { /* ignore */ } }
 
@@ -63,7 +72,7 @@ const when = (iso) => {
 // ── shells ─────────────────────────────────────────────────────────────
 
 function Shell({ children, tab, setTab, onLogout, session }) {
-  const tabs = [['inbox', 'Inbox'], ['texts', 'Texts'], ['deals', 'Deals'], ['stationery', 'Stationery'], ['waitlist', 'Waitlist'], ['listings', 'Listings'], ['letter', 'Letter'], ['reels', 'Reels'], ['stats', 'Stats'], ['ideas', 'Ideas']];
+  const tabs = [['inbox', 'Inbox'], ['texts', 'Texts'], ['deals', 'Deals'], ['stationery', 'Stationery'], ['waitlist', 'Waitlist'], ['listings', 'Listings'], ['letter', 'Letter'], ['reels', 'Reels'], ['stats', 'Stats'], ['ideas', 'Ideas']].filter(([k]) => k !== 'reels' || reelsShown());
   const wide = tab === 'ideas';
   return (
     <div style={{ minHeight: '100vh', background: CREAM, fontFamily: FONT, color: NAVY }}>
