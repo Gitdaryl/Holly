@@ -3,6 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { startTour } from '../components/Tour';
 import DealsDesk from '../components/DealsDesk';
 import StationeryDesk from '../components/StationeryDesk';
+import ReelsDesk from '../components/ReelsDesk';
 
 // /admin: Holly's one screen. Phone-first. Inbox (every lead, every source),
 // Waitlist (buyers per lake), Listings (this week's numbers + report links).
@@ -62,7 +63,7 @@ const when = (iso) => {
 // ── shells ─────────────────────────────────────────────────────────────
 
 function Shell({ children, tab, setTab, onLogout, session }) {
-  const tabs = [['inbox', 'Inbox'], ['texts', 'Texts'], ['deals', 'Deals'], ['stationery', 'Stationery'], ['waitlist', 'Waitlist'], ['listings', 'Listings'], ['letter', 'Letter'], ['stats', 'Stats'], ['ideas', 'Ideas']];
+  const tabs = [['inbox', 'Inbox'], ['texts', 'Texts'], ['deals', 'Deals'], ['stationery', 'Stationery'], ['waitlist', 'Waitlist'], ['listings', 'Listings'], ['letter', 'Letter'], ['reels', 'Reels'], ['stats', 'Stats'], ['ideas', 'Ideas']];
   const wide = tab === 'ideas';
   return (
     <div style={{ minHeight: '100vh', background: CREAM, fontFamily: FONT, color: NAVY }}>
@@ -915,6 +916,7 @@ export default function AdminPage() {
         {tab === 'waitlist' && <Waitlist session={session} />}
         {tab === 'listings' && <Listings session={session} />}
         {tab === 'letter' && <Letter session={session} />}
+        {tab === 'reels' && <ReelsDesk session={session} />}
         {tab === 'stats' && <Stats session={session} setTab={setTab} />}
         {tab === 'ideas' && <Ideas session={session} />}
       </SessionGuard>
